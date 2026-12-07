@@ -8,6 +8,9 @@
   "redirects": [
     { "source": "/about-us", "destination": "/about", "permanent": true },
     { "source": "/need-to-know", "destination": "/process", "permanent": true },
-    { "source": "/contact-us", "destination": "/contact", "permanent": true }
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/service-area/virginia", "destination": "/", "permanent": true },
+    { "source": "/service-area/georgia", "destination": "/", "permanent": true },
+    { "source": "/service-area/south-carolina", "destination": "/", "permanent": true }
   ]
 }

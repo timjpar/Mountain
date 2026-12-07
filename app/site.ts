@@ -8,13 +8,7 @@ export const site = {
   base: "Newport, Tennessee",
   blurb:
     "A family-owned mobile home moving company based in Newport, Tennessee — often traveling as far as 200 miles. We know our business and everything it takes to get the job done safely.",
-  states: [
-    "Tennessee",
-    "North Carolina",
-    "Virginia",
-    "Georgia",
-    "South Carolina",
-  ],
+  states: ["Tennessee", "North Carolina"],
   credentials: ["Licensed", "Bonded", "Insured"],
   // Real customer quotes only — first name + town. The home-page
   // testimonials section stays hidden while this list is empty.
@@ -45,6 +39,12 @@ export const site = {
 } as const;
 
 export const telHref = (number: string) => `tel:+1${number.replace(/-/g, "")}`;
+
+// The states we serve as a phrase for copy: "Tennessee and North Carolina".
+export const statesText =
+  site.states.length > 2
+    ? `${site.states.slice(0, -1).join(", ")}, and ${site.states[site.states.length - 1]}`
+    : site.states.join(" and ");
 
 export const nav = [
   { label: "Home", href: "/" },

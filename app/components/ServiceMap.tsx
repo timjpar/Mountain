@@ -1,10 +1,13 @@
+import { statesText } from "../site";
 import { serviceAreas, cityCoords } from "../serviceAreas";
 
 // Stylized inline-SVG map of the service area — no map library or tiles.
 // Equirectangular projection, longitude scaled by cos(36°) so distances read
 // roughly true at this latitude. Borders are simplified, not survey-accurate.
+// Framed on East Tennessee and Western North Carolina, the two states we
+// serve; they're shaded, and everything around them is left blank.
 
-const BOUNDS = { west: -86.2, east: -79.8, south: 34.1, north: 37.3 };
+const BOUNDS = { west: -86.2, east: -79.8, south: 34.55, north: 36.95 };
 const SCALE = 160; // px per degree of latitude
 const LNG_SCALE = SCALE * Math.cos((36 * Math.PI) / 180);
 const WIDTH = (BOUNDS.east - BOUNDS.west) * LNG_SCALE;
@@ -15,7 +18,9 @@ const project = (lat: number, lng: number) => ({
   y: (BOUNDS.north - lat) * SCALE,
 });
 
-const line = (points: [number, number][]) =>
+type LatLng = [lat: number, lng: number];
+
+const line = (points: LatLng[]) =>
   points
     .map(([lat, lng], i) => {
       const { x, y } = project(lat, lng);
@@ -23,34 +28,42 @@ const line = (points: [number, number][]) =>
     })
     .join(" ");
 
-// [lat, lng] polylines for the state lines inside the frame.
-const borders: [number, number][][] = [
-  // TN / KY–VA north line, continuing as the NC / VA line
-  [[36.68, -86.2], [36.6, -83.68], [36.6, -81.68], [36.55, -79.8]],
-  // TN / NC along the Blue Ridge
-  [
-    [36.59, -81.68], [36.29, -81.93], [36.12, -82.03], [36.07, -82.42],
-    [35.97, -82.61], [35.79, -82.97], [35.72, -83.27], [35.56, -83.5],
-    [35.51, -83.88], [35.29, -84.04], [35.22, -84.29], [34.99, -84.32],
-  ],
-  // TN south line (AL / GA), then NC / GA
-  [[34.99, -86.2], [34.99, -83.11]],
-  // NC / SC
-  [[34.99, -83.11], [35.21, -82.3], [35.19, -81.04], [35.1, -80.93], [34.94, -80.78], [34.8, -79.8]],
-  // GA / SC (Chattooga / Savannah rivers)
-  [[34.99, -83.11], [34.73, -83.34], [34.47, -82.87], [34.1, -82.55]],
-  // GA / AL
-  [[34.99, -85.61], [34.1, -85.48]],
-  // VA / KY–WV
-  [[36.6, -83.68], [36.77, -83.13], [37.3, -82.4]],
+const reversed = (points: LatLng[]) => [...points].reverse();
+
+// [lat, lng] polylines for the TN and NC state lines inside the frame.
+// TN north line (KY, then VA), from the west edge to the TN / NC / VA corner
+const tnNorth: LatLng[] = [[36.68, -86.2], [36.6, -83.68], [36.6, -81.68]];
+// NC / VA, from that corner to the east edge
+const ncNorth: LatLng[] = [[36.6, -81.68], [36.55, -79.8]];
+// TN / NC along the Blue Ridge, north to south
+const tnNc: LatLng[] = [
+  [36.6, -81.68], [36.29, -81.93], [36.12, -82.03], [36.07, -82.42],
+  [35.97, -82.61], [35.79, -82.97], [35.72, -83.27], [35.56, -83.5],
+  [35.51, -83.88], [35.29, -84.04], [35.22, -84.29], [34.99, -84.32],
+];
+// TN south line (AL / GA), from the west edge to the TN / NC / GA corner
+const tnSouth: LatLng[] = [[34.99, -86.2], [34.99, -84.32]];
+// NC south line (GA, then SC), from that corner to the east edge
+const ncSouth: LatLng[] = [
+  [34.99, -84.32], [34.99, -83.11], [35.21, -82.3], [35.19, -81.04],
+  [35.1, -80.93], [34.94, -80.78], [34.8, -79.8],
+];
+
+const borders: LatLng[][] = [
+  [...tnNorth, ...ncNorth.slice(1)],
+  tnNc,
+  [...tnSouth, ...ncSouth.slice(1)],
+];
+
+// Each state's outline, closed along the frame edge where it runs off the map.
+const stateShapes: LatLng[][] = [
+  [...tnNorth, ...tnNc, ...reversed(tnSouth)],
+  [...ncNorth, ...reversed(ncSouth), ...reversed(tnNc)],
 ];
 
 const stateLabels: { name: string; lat: number; lng: number }[] = [
   { name: "Tennessee", lat: 35.6, lng: -85.2 },
   { name: "North Carolina", lat: 35.55, lng: -80.85 },
-  { name: "Virginia", lat: 37.05, lng: -80.9 },
-  { name: "Georgia", lat: 34.3, lng: -84.4 },
-  { name: "South Carolina", lat: 34.35, lng: -81.4 },
 ];
 
 const BASE = { lat: 35.97, lng: -83.19 }; // Newport, TN
@@ -70,10 +83,13 @@ export function ServiceMap({ className = "" }: { className?: string }) {
         <svg
           viewBox={`0 0 ${WIDTH.toFixed(0)} ${HEIGHT.toFixed(0)}`}
           role="img"
-          aria-label="Map of the communities Mountain Movers serves across Tennessee, North Carolina, Virginia, Georgia, and South Carolina"
+          aria-label={`Map of the communities Mountain Movers serves across ${statesText}`}
           className="block h-auto w-full"
         >
-          <rect width="100%" height="100%" className="fill-forest-50" />
+          <rect width="100%" height="100%" className="fill-white" />
+          {stateShapes.map((shape, i) => (
+            <path key={i} d={`${line(shape)} Z`} className="fill-forest-100" />
+          ))}
           {borders.map((b, i) => (
             <path
               key={i}

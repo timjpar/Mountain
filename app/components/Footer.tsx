@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, telHref, nav } from "../site";
+import { site, statesText, telHref, nav } from "../site";
 import { serviceAreas } from "../serviceAreas";
 import {
   PhoneIcon,
@@ -110,7 +110,7 @@ export function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <p>Serving {site.states.join(", ")}.</p>
+          <p>Serving {statesText}.</p>
         </div>
       </div>
     </footer>

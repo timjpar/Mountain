@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, telHref } from "../site";
+import { site, statesText, telHref } from "../site";
 import { Container, SectionHeading, Button } from "../components/ui";
 import { ShieldIcon, MapPinIcon, CheckIcon, PhoneIcon } from "../components/icons";
 import { PageHero } from "../components/PageHero";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description:
-    "Mountain Movers LLC is a family-owned mobile home moving company based in Newport, Tennessee, licensed, bonded, and insured across several states.",
+  description: `Mountain Movers LLC is a family-owned mobile home moving company based in Newport, Tennessee, licensed, bonded, and insured in ${statesText}.`,
 };
 
 export default function AboutPage() {

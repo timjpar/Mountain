@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { ThemePicker } from "./components/ThemePicker";
+import { statesText } from "./site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mountainmoversmobilehomes.com"),
   title: {
     default:
-      "Mountain Movers LLC | Mobile Home Moving in TN, NC, VA, GA & SC",
+      "Mountain Movers LLC | Mobile Home Moving in TN & NC",
     template: "%s | Mountain Movers LLC",
   },
   description:
@@ -37,8 +38,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "Mountain Movers LLC",
-    description:
-      "Family-owned, licensed, bonded & insured mobile home moving and setup across Tennessee, North Carolina, Virginia, Georgia, and South Carolina.",
+    description: `Family-owned, licensed, bonded & insured mobile home moving and setup across ${statesText}.`,
     images: [{ url: "/photos/hero-volvo-porch.jpg", width: 2000, height: 911 }],
     type: "website",
   },

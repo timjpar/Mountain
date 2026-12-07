@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, telHref } from "./site";
+import { site, statesText, telHref } from "./site";
 import { stateSlug } from "./serviceAreas";
 import { Container, SectionHeading, Button } from "./components/ui";
 import { GoogleReviews } from "./components/GoogleReviews";
@@ -30,8 +30,6 @@ export default function Home() {
 }
 
 /* ----------------------------------------------------------------- Hero */
-
-const numberWords = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 
 function Hero() {
   const primary = site.phones[0];
@@ -64,7 +62,7 @@ function Hero() {
 
         <p className="mt-4 max-w-md text-sm leading-relaxed text-forest-50 text-shadow-hero sm:text-base">
           {site.tagline} Licensed, bonded, and insured transport, grading, and
-          setup across {numberWords[site.states.length] ?? site.states.length} states.
+          setup across {statesText}.
         </p>
 
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -258,7 +256,7 @@ function ServiceArea() {
         <SectionHeading
           eyebrow="Service area"
           title="Where we work"
-          subtitle="Based in Newport, Tennessee, serving communities across five states within about 200 miles."
+          subtitle={`Based in ${site.base}, serving communities across ${statesText} within about 200 miles.`}
         />
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {site.states.map((state) => (

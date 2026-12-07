@@ -48,36 +48,6 @@ export const serviceAreas: ServiceArea[] = [
     ],
     image: "/photos/stock-blue-ridge-dusk.jpg",
   },
-  {
-    slug: "virginia",
-    name: "Virginia",
-    tagline:
-      "Reaching into Southwest Virginia with full-service moving, grading, and setup.",
-    intro:
-      "We regularly travel into Southwest Virginia to move mobile and modular homes. Every county has its own rules — we know how to prep the site, pull the moving permits, and set the home so it passes inspection.",
-    cities: ["Bristol", "Abingdon", "Wytheville", "Marion", "Galax"],
-    image: "/photos/stock-va-farmland.jpg",
-  },
-  {
-    slug: "georgia",
-    name: "Georgia",
-    tagline:
-      "Serving North Georgia's mountains with safe, code-compliant home moves.",
-    intro:
-      "From Blue Ridge to Dalton, we move homes across North Georgia and build the base they sit on — clearing, grading, drainage, and a compacted pad that won't settle later.",
-    cities: ["Blue Ridge", "Blairsville", "Dalton", "Dahlonega", "Ellijay"],
-    image: "/photos/stock-green-valley.jpg",
-  },
-  {
-    slug: "south-carolina",
-    name: "South Carolina",
-    tagline:
-      "Full-service mobile home moving and site prep across Upstate South Carolina.",
-    intro:
-      "We serve the Upstate — Greenville, Spartanburg, and the surrounding counties — with transport, grading, driveways, and setup managed from beginning to end by our experienced, safety-trained team.",
-    cities: ["Greenville", "Spartanburg", "Greer", "Seneca", "Gaffney"],
-    image: "/photos/stock-ridges-dusk.jpg",
-  },
 ];
 
 // Approximate coordinates for the service-area map on the home page.
@@ -96,21 +66,6 @@ export const cityCoords: Record<string, [lat: number, lng: number]> = {
   "North Carolina/Waynesville": [35.49, -82.99],
   "North Carolina/Marion": [35.68, -82.01],
   "North Carolina/Sylva": [35.37, -83.23],
-  "Virginia/Bristol": [36.6, -82.19],
-  "Virginia/Abingdon": [36.71, -81.98],
-  "Virginia/Wytheville": [36.95, -81.08],
-  "Virginia/Marion": [36.83, -81.51],
-  "Virginia/Galax": [36.66, -80.92],
-  "Georgia/Blue Ridge": [34.86, -84.32],
-  "Georgia/Blairsville": [34.88, -83.96],
-  "Georgia/Dalton": [34.77, -84.97],
-  "Georgia/Dahlonega": [34.53, -83.98],
-  "Georgia/Ellijay": [34.69, -84.48],
-  "South Carolina/Greenville": [34.85, -82.4],
-  "South Carolina/Spartanburg": [34.95, -81.93],
-  "South Carolina/Greer": [34.94, -82.23],
-  "South Carolina/Seneca": [34.69, -82.95],
-  "South Carolina/Gaffney": [35.07, -81.65],
 };
 
 export const serviceAreaBySlug = (slug: string) =>

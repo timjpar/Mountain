@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, telHref } from "../site";
+import { site, statesText, telHref } from "../site";
 import { Container } from "../components/ui";
 import { PhoneIcon, MailIcon, MapPinIcon } from "../components/icons";
 import { PageHero } from "../components/PageHero";
@@ -87,7 +87,7 @@ export default function ContactPage() {
                       Service area
                     </span>
                     <span className="block text-base font-bold text-forest-800">
-                      {site.states.join(", ")}
+                      {statesText}
                     </span>
                   </span>
                 </div>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { statesText } from "../site";
 import { Container, Button } from "../components/ui";
 import { PageHero } from "../components/PageHero";
 
 export const metadata: Metadata = {
   title: "Gallery",
-  description:
-    "Real mobile home moves and setups by Mountain Movers LLC across Tennessee, North Carolina, Virginia, Georgia, and South Carolina.",
+  description: `Real mobile home moves and setups by Mountain Movers LLC across ${statesText}.`,
 };
 
 // Our own photos only — no stock images in the gallery.

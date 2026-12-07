@@ -44,7 +44,7 @@ export function GoogleReviews() {
         <SectionHeading
           eyebrow="Reviews"
           title="What our customers say on Google"
-          subtitle="Real reviews from homeowners we've moved across East Tennessee and the Carolinas."
+          subtitle="Real reviews from homeowners we've moved across East Tennessee and Western North Carolina."
         />
 
         {widgetId ? (
